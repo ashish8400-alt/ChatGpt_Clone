@@ -4,6 +4,9 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "next-themes";
 import { QueryProvider } from "@/components/ui/providers/query-provider";
+import {ClerkProvider} from "@clerk/nextjs"
+
+
 
 const robotoHeading = Roboto({subsets:['latin'],variable:'--font-heading'});
 
@@ -32,6 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
+          <ClerkProvider>
         <QueryProvider>
          <ThemeProvider
             attribute="class"
@@ -42,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       {children}
         </ThemeProvider>
         </QueryProvider>
+        </ClerkProvider>
         </body>
         
     </html>
