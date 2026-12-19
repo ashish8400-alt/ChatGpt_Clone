@@ -1,0 +1,16 @@
+// This is your Prisma schema file.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Test{
+  id String @id
+  title String
+  desc String
+}
