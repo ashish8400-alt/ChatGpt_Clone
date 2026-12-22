@@ -3,6 +3,7 @@
 import {prisma} from "@/lib/db";
 import { requireUser } from "@/features/auth/action/require-user";
 import { revalidatePath } from "next/cache";
+import { title } from "node:process";
 
 
 export type ConversationListItem = {
@@ -63,6 +64,27 @@ export async function createConversation(title = "New Chat") {
 }
 
 
+
+export async function updateConversation(
+  conversationId: string,
+  data: {title?: string; isPinned?: boolean; isArchived?: boolean}
+) {
+  const user = await requireUser();
+  await assertOwnsConversation(conversationId, user.id);
+
+  const conversation = await prisma.conversation.update({
+    where: {id: conversationId},
+    data:{
+      ...(data.title !== undefined ? {title: data.title.trim() || "New Chat"} : {}),
+      ...(data.isPinned !== undefined ? { isPinned: data.isPinned} : {}),
+      ...(data.isArchived !== undefined ? {isArchived: data.isArchived}: {}),
+    },
+  })
+  
+  revalidatePath("/");
+  revalidatePath(`/c/${conversationId}`);
+  return conversation;
+}
 
 
 
