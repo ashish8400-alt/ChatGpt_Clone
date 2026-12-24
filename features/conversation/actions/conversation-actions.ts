@@ -1,4 +1,4 @@
-"user server"
+"use server"
 
 import {prisma} from "@/lib/db";
 import { requireUser } from "@/features/auth/action/require-user";
@@ -17,6 +17,7 @@ export type ConversationListItem = {
 };
 
 
+
 async function assertOwnsConversation(conversationId:string, userId:string) {
   const conversation = await prisma.conversation.findFirst({
     where:{
@@ -32,7 +33,21 @@ async function assertOwnsConversation(conversationId:string, userId:string) {
   return conversation
 }
 
-export async function listConversation() : Promise<ConversationListItem[]> {
+
+
+/**
+ * Fetches a single conversation owned by the current user.
+ *
+ * @param conversationId - The conversation to load.
+ * @throws {Error} When the conversation is not found.
+ */
+export async function getConversation(conversationId: string) {
+    const user = await requireUser();
+    return assertOwnsConversation(conversationId, user.id)
+}
+
+
+export async function listConversations() : Promise<ConversationListItem[]> {
   const user = await requireUser();
 
   return prisma.conversation.findMany({

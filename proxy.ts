@@ -2,7 +2,10 @@ import { auth } from '@clerk/nextjs';
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
 
 
-const isPublicRoute = createRouteMatcher(["/sign-in(.*)"])
+const isPublicRoute = createRouteMatcher([
+    "/sign-in(.*)",
+    "/api/chat(.*)"
+]);
 
 
 export default clerkMiddleware(

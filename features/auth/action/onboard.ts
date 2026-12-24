@@ -5,6 +5,8 @@ import { prisma } from "@/lib/db"
 
 import type { User } from "@/generated/prisma/client";
 
+
+
 export async function onBoard() {
   const clerkUser = await currentUser();
 

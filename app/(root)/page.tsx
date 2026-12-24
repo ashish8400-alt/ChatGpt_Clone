@@ -1,14 +1,9 @@
-import { ModeToggle } from "@/components/ui/mode-toggle";
-
-import { Button } from "@/components/ui/button";
-import { UserButton } from "@clerk/nextjs";
-
-export default function Home() {
-  return (
-    <div>
-      <h1>Hello One</h1>
-      <ModeToggle/>
-      <UserButton/>
-    </div>
-  );
+export default function HomePage() {
+    return (
+        <div className="flex h-full items-center justify-center">
+            <h1 className="text-2xl font-semibold">
+                Welcome to ApnaGPT
+            </h1>
+        </div>
+    );
 }
